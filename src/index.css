@@ -1,13 +1,26 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* custom utilities */
+:root{
+  --bg-soft: #0f172a; /* dark background fallback */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Glow button */
+.btn-glow {
+  @apply px-4 py-2 rounded-xl font-semibold text-white shadow-lg transition-transform transform;
+  background: linear-gradient(90deg,#7c3aed,#2563eb);
+  box-shadow: 0 8px 30px rgba(37,99,235,0.18), 0 4px 12px rgba(124,58,237,0.12);
 }
+.btn-glow:hover { transform: translateY(-4px); }
+
+/* card perspective helper */
+.perspective { perspective: 1200px; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* small visual tweaks */
+body { @apply bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-slate-100; }
+.app-container { min-height: 100vh; }
+.header-sub { @apply text-sm text-slate-300; }
+.card-image { @apply w-full h-28 object-cover rounded-t-lg; }
